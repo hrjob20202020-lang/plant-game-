@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a5c44">
+<title>نتشارك الكوكب 🌍</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+:root{
+  --green:#1D9E75;--green-dark:#0F6E56;--green-light:#E1F5EE;--green-mid:#9FE1CB;
+  --amber:#e8a317;--amber-light:#FAEEDA;--amber-mid:#FAC775;
+  --purple:#7F77DD;--purple-light:#EEEDFE;--purple-mid:#CECBF6;
+  --red:#e03e3e;--red-light:#FCEBEB;
+}
+html,body{height:100%;overflow:hidden}
+body{
+  background:linear-gradient(160deg,#0a5c44 0%,#1D9E75 60%,#0d7a56 100%);
+  font-family:'Tajawal',sans-serif;direction:rtl;
+  display:flex;align-items:center;justify-content:center;
+  padding:env(safe-area-inset-top,12px) 12px env(safe-area-inset-bottom,12px);
+}
+
+/* ─── CARD SHELL ─── */
+#app{
+  width:100%;max-width:420px;height:100%;max-height:780px;
+  background:#fff;border-radius:28px;overflow:hidden;
+  display:flex;flex-direction:column;position:relative;
+  box-shadow:0 24px 80px rgba(0,0,0,.35);
+}
+
+/* ─── SCREENS ─── */
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;
+  transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .35s;
+  will-change:transform;overflow:hidden}
+.sc.hidden-right{transform:translateX(100%);opacity:0;pointer-events:none}
+.sc.hidden-left{transform:translateX(-100%);opacity:0;pointer-events:none}
+.sc.visible{transform:translateX(0);opacity:1}
+
+/* ─── WELCOME ─── */
+#sw{background:#fff;align-items:center;justify-content:flex-start;padding:0;overflow-y:auto}
+.w-hero{background:linear-gradient(160deg,#0a5c44,#1D9E75);
+  width:100%;padding:2rem 1.5rem 2.5rem;text-align:center;
+  border-radius:0 0 40px 40px;position:relative;overflow:hidden}
+.w-hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.1),transparent 60%)}
+.w-globe{font-size:80px;line-height:1;margin-bottom:12px;
+  animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.w-title{font-size:28px;font-weight:900;color:#fff;line-height:1.2}
+.w-sub{font-size:14px;color:rgba(255,255,255,.85);margin-top:8px;line-height:1.6}
+.w-body{padding:1.25rem;display:flex;flex-direction:column;gap:12px;width:100%}
+.how-title{font-size:15px;font-weight:800;color:#0F6E56}
+.role-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1.5px solid}
+.rc-child{background:#E1F5EE;border-color:#9FE1CB}
+.rc-parent{background:#FAEEDA;border-color:#FAC775}
+.rc-both{background:#EEEDFE;border-color:#CECBF6}
+.role-em{font-size:26px}
+.role-info .ri-title{font-size:14px;font-weight:800}
+.ri-child .ri-title{color:#085041}
+.ri-parent .ri-title{color:#633806}
+.ri-both .ri-title{color:#3C3489}
+.role-info .ri-desc{font-size:12px;opacity:.75;margin-top:2px}
+.info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ibox{background:#f5faf8;border-radius:12px;padding:10px 6px;text-align:center;border:1px solid #e0f0ea}
+.ibox .in{font-size:22px;font-weight:900;color:#0F6E56}
+.ibox .il{font-size:11px;color:#777;margin-top:2px}
+.btn-start{
+  width:100%;padding:18px;background:linear-gradient(135deg,#1D9E75,#0F6E56);
+  color:#fff;border:none;border-radius:16px;font-family:'Tajawal',sans-serif;
+  font-size:20px;font-weight:800;cursor:pointer;margin-top:4px;
+  box-shadow:0 6px 20px rgba(15,110,86,.4);
+  transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.btn-start:active{transform:scale(.97);box-shadow:0 2px 10px rgba(15,110,86,.3)}
+.btn-start::after{content:'🚀';position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:22px}
+
+/* ─── QUIZ ─── */
+#sq{background:#f7fbf9;flex-direction:column;padding:0}
+.q-topbar{
+  background:linear-gradient(135deg,#0a5c44,#1D9E75);
+  padding:14px 16px 16px;display:flex;align-items:center;gap:10px;
+  border-radius:0 0 20px 20px;flex-shrink:0}
+.q-prog-wrap{flex:1;height:7px;background:rgba(255,255,255,.25);border-radius:4px}
+.q-prog-fill{height:100%;background:#fff;border-radius:4px;transition:width .5s ease}
+.q-score{background:rgba(255,255,255,.2);border-radius:10px;
+  padding:5px 12px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+
+/* Timer */
+.timer-wrap{position:relative;width:52px;height:52px;flex-shrink:0}
+.timer-svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.timer-track{fill:none;stroke:rgba(255,255,255,.2);stroke-width:4}
+.timer-arc{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;
+  stroke-dasharray:138;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .3s}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;font-size:17px;font-weight:900;color:#fff}
+.timer-wrap.urgent .timer-arc{stroke:#FAC775;animation:pulse .5s ease-in-out infinite alternate}
+.timer-wrap.urgent .timer-num{color:#FAC775}
+@keyframes pulse{from{transform:rotate(-90deg) scale(1)}to{transform:rotate(-90deg) scale(1.05)}}
+
+/* Role badge */
+.role-badge{
+  display:flex;align-items:center;gap:10px;
+  margin:12px 14px 0;padding:10px 14px;
+  border-radius:14px;border:1.5px solid;
+  animation:slideDown .3s ease-out;flex-shrink:0}
+@keyframes slideDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+.rb-child{background:#E1F5EE;border-color:#9FE1CB}
+.rb-parent{background:#FAEEDA;border-color:#FAC775}
+.rb-both{background:#EEEDFE;border-color:#CECBF6}
+.rb-em{font-size:26px}
+.rb-info .rb-title{font-size:14px;font-weight:800}
+.rb-child .rb-title{color:#085041}
+.rb-parent .rb-title{color:#633806}
+.rb-both .rb-title{color:#3C3489}
+.rb-info .rb-hint{font-size:11px;opacity:.7;margin-top:1px}
+
+/* Question */
+.q-card{
+  background:#fff;border-radius:20px;margin:12px 14px 0;
+  padding:18px 16px;text-align:center;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);flex-shrink:0;
+  animation:slideIn .3s ease-out}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+.q-icon{font-size:44px;margin-bottom:10px;display:block}
+.q-text{font-size:17px;font-weight:700;color:#1a1a1a;line-height:1.55}
+.q-num{font-size:11px;color:#999;margin-bottom:6px;font-weight:500}
+
+/* Options */
+.opts-wrap{padding:10px 14px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;flex:1}
+.obtn{
+  background:#fff;border:2px solid #e8e8e8;border-radius:14px;
+  padding:15px 16px;font-family:'Tajawal',sans-serif;
+  font-size:16px;font-weight:600;color:#222;
+  cursor:pointer;text-align:right;width:100%;
+  transition:border-color .15s,background .15s,transform .15s;
+  display:flex;align-items:center;gap:10px;
+  opacity:0;animation:fadeUp .3s ease-out forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.obtn:nth-child(1){animation-delay:.05s}
+.obtn:nth-child(2){animation-delay:.1s}
+.obtn:nth-child(3){animation-delay:.15s}
+.obtn:nth-child(4){animation-delay:.2s}
+.obtn:active:not(:disabled){transform:scale(.97)}
+.opt-letter{
+  width:32px;height:32px;border-radius:50%;
+  background:#f5f5f5;border:1.5px solid #e0e0e0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:#888;flex-shrink:0;
+  transition:all .2s}
+.obtn.ok{background:#E1F5EE;border-color:#1D9E75;animation:bounceIn .4s ease-out forwards}
+.obtn.ok .opt-letter{background:#1D9E75;border-color:#1D9E75;color:#fff}
+.obtn.no{background:#FCEBEB;border-color:#e03e3e;animation:shake .4s ease-out}
+.obtn.no .opt-letter{background:#e03e3e;border-color:#e03e3e;color:#fff}
+@keyframes bounceIn{0%{transform:scale(.95)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* Feedback */
+.fb-bar{
+  margin:6px 14px 10px;padding:10px 14px;border-radius:12px;
+  font-size:13px;font-weight:700;line-height:1.5;text-align:center;
+  min-height:44px;display:flex;align-items:center;justify-content:center;
+  transition:all .3s;flex-shrink:0}
+.fb-bar.ok-fb{background:#E1F5EE;color:#085041;border:1px solid #9FE1CB}
+.fb-bar.no-fb{background:#FCEBEB;color:#8B0000;border:1px solid #F7C1C1}
+.fb-bar.empty{background:transparent;border:none}
+
+/* ─── RESULT ─── */
+#sr{background:linear-gradient(160deg,#0a5c44,#1D9E75);
+  align-items:center;justify-content:center;padding:2rem 1.5rem;gap:1rem}
+.r-icon{font-size:80px;line-height:1;animation:popIn .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(0)}}
+.r-title{font-size:26px;font-weight:900;color:#fff;text-align:center}
+.r-score-wrap{text-align:center}
+.r-score-num{font-size:72px;font-weight:900;color:#fff;line-height:1}
+.r-score-lbl{font-size:15px;color:rgba(255,255,255,.7);margin-top:4px}
+.r-stars{font-size:36px;letter-spacing:6px}
+.r-msg{
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  border-radius:16px;padding:14px 16px;width:100%;
+  font-size:14px;color:rgba(255,255,255,.9);line-height:1.75;
+  text-align:center;font-weight:500}
+.btn-retry{
+  width:100%;padding:17px;background:#fff;color:#0F6E56;
+  border:none;border-radius:16px;font-family:'Tajawal',sans-serif;
+  font-size:18px;font-weight:800;cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,0,0,.2);
+  transition:transform .15s,box-shadow .15s}
+.btn-retry:active{transform:scale(.97);box-shadow:0 2px 10px rgba(0,0,0,.15)}
+
+/* ─── CONFETTI ─── */
+#confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:100}
+.cf{position:absolute;top:-20px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  100%{transform:translateY(900px) rotate(720deg);opacity:0}}
+
+/* ─── SOUND TOGGLE ─── */
+.sound-btn{
+  position:absolute;top:14px;left:14px;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;cursor:pointer;z-index:10;
+  transition:all .2s}
+.sound-btn:active{transform:scale(.9)}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="confetti"></div>
+
+  <!-- ══════ WELCOME ══════ -->
+  <div class="sc visible" id="sw">
+    <div class="w-hero">
+      <div class="w-globe">🌍</div>
+      <div class="w-title">نتشارك الكوكب</div>
+      <div class="w-sub">لعبة بيئية ممتعة للطفل وأهله معاً!</div>
+    </div>
+    <div class="w-body">
+      <div class="how-title">👇 كيف تلعبون؟</div>
+      <div class="role-card rc-child">
+        <div class="role-em">🧒</div>
+        <div class="role-info ri-child">
+          <div class="ri-title">دور الطفل</div>
+          <div class="ri-desc">يقرأ السؤال بصوت عالٍ ويختار الإجابة</div>
+        </div>
+      </div>
+      <div class="role-card rc-parent">
+        <div class="role-em">👨‍👩</div>
+        <div class="role-info ri-parent">
+          <div class="ri-title">دور الأهل</div>
+          <div class="ri-desc">يفكروا مع الطفل ويعطوه تلميح إذا احتاج</div>
+        </div>
+      </div>
+      <div class="role-card rc-both">
+        <div class="role-em">👨‍👩‍👦</div>
+        <div class="role-info ri-both">
+          <div class="ri-title">تحدي معاً</div>
+          <div class="ri-desc">كل العائلة تتشاور وتختار الإجابة الصح سوياً</div>
+        </div>
+      </div>
+      <div class="info-strip">
+        <div class="ibox"><div class="in">9</div><div class="il">أسئلة</div></div>
+        <div class="ibox"><div class="in">30</div><div class="il">ثانية/سؤال</div></div>
+        <div class="ibox"><div class="in">3-5</div><div class="il">دقائق</div></div>
+      </div>
+      <button class="btn-start" onclick="startGame()">ابدأوا معاً!</button>
+    </div>
+  </div>
+
+  <!-- ══════ QUIZ ══════ -->
+  <div class="sc hidden-right" id="sq">
+    <button class="sound-btn" id="soundBtn" onclick="toggleSound()" title="صوت">🔊</button>
+    <div class="q-topbar">
+      <div class="q-prog-wrap"><div class="q-prog-fill" id="progFill" style="width:0%"></div></div>
+      <div class="timer-wrap" id="timerWrap">
+        <svg class="timer-svg" viewBox="0 0 52 52">
+          <circle class="timer-track" cx="26" cy="26" r="22"/>
+          <circle class="timer-arc" id="timerArc" cx="26" cy="26" r="22"/>
+        </svg>
+        <div class="timer-num" id="timerNum">30</div>
+      </div>
+      <div class="q-score" id="scoreEl">0 نقطة</div>
+    </div>
+
+    <div class="role-badge rb-child" id="roleBadge">
+      <div class="rb-em" id="rbEm">🧒</div>
+      <div class="rb-info rb-child">
+        <div class="rb-title" id="rbTitle">سؤال الطفل</div>
+        <div class="rb-hint" id="rbHint">اقرأ السؤال بصوت عالٍ</div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qCard">
+      <div class="q-num" id="qNum">سؤال 1 من 8</div>
+      <div class="q-icon" id="qIcon">🌱</div>
+      <div class="q-text" id="qText">...</div>
+    </div>
+
+    <div class="opts-wrap" id="optsWrap"></div>
+    <div class="fb-bar empty" id="fbBar"></div>
+  </div>
+
+  <!-- ══════ RESULT ══════ -->
+  <div class="sc hidden-right" id="sr">
+    <div class="r-icon" id="rIcon">🏆</div>
+    <div class="r-title" id="rTitle">رائعون!</div>
+    <div class="r-score-wrap">
+      <div class="r-score-num" id="rScore">0</div>
+      <div class="r-score-lbl">من 9 إجابات صحيحة</div>
+    </div>
+    <div class="r-stars" id="rStars">⭐⭐⭐</div>
+    <div class="r-msg" id="rMsg">...</div>
+    <button class="btn-retry" onclick="restartGame()">🔄 العبوا مجدداً!</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// AUDIO SYSTEM
+// ══════════════════════════════════════════
+let AC = null, soundOn = true;
+
+function initAudio() {
+  if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+  if (AC.state === 'suspended') AC.resume();
+}
+
+function note(freq, dur, type='sine', vol=0.25, delay=0) {
+  if (!AC || !soundOn) return;
+  try {
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.connect(g); g.connect(AC.destination);
+    o.type = type; o.frequency.value = freq;
+    const t = AC.currentTime + delay;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.start(t); o.stop(t + dur + 0.05);
+  } catch(e){}
+}
+
+function playCorrect() {
+  [[523,.3,'sine',.22,0],[659,.3,'sine',.2,.1],[784,.3,'sine',.18,.2],[1047,.4,'sine',.2,.3]]
+    .forEach(([f,d,t,v,dl]) => note(f,d,t,v,dl));
+}
+function playWrong() {
+  note(320,.08,'sawtooth',.18,0); note(220,.3,'sawtooth',.15,.1);
+}
+function playTick() { note(1100,.04,'sine',.07); }
+function playUrgentTick() { note(1300,.04,'square',.1); }
+function playStart() {
+  [[300,.2,'sine',.18,0],[500,.2,'sine',.18,.12],[700,.3,'sine',.2,.24]]
+    .forEach(([f,d,t,v,dl]) => note(f,d,t,v,dl));
+}
+function playWin() {
+  [[523,.25,'sine',.22,0],[659,.25,'sine',.2,.18],[784,.25,'sine',.18,.36],
+   [1047,.25,'sine',.2,.54],[784,.2,'sine',.15,.72],[1047,.5,'sine',.22,.9]]
+    .forEach(([f,d,t,v,dl]) => note(f,d,t,v,dl));
+}
+function playTimeout() { note(180,.6,'sawtooth',.2); }
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+}
+
+// ══════════════════════════════════════════
+// CONFETTI
+// ══════════════════════════════════════════
+const COLORS = ['#1D9E75','#FAC775','#7F77DD','#e03e3e','#378ADD','#639922','#D85A30'];
+
+function launchConfetti(count=40) {
+  const box = document.getElementById('confetti');
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    const w = 6 + Math.random()*10, h = 6 + Math.random()*10;
+    const dur = .7 + Math.random()*.9;
+    el.className = 'cf';
+    el.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${w}px;height:${h}px;
+      background:${COLORS[Math.floor(Math.random()*COLORS.length)]};
+      border-radius:${Math.random()>.5?'50%':'3px'};
+      animation-duration:${dur}s;
+      animation-delay:${Math.random()*.4}s`;
+    box.appendChild(el);
+    setTimeout(() => el.remove(), (dur + .4)*1000 + 200);
+  }
+}
+
+// ══════════════════════════════════════════
+// HAPTIC
+// ══════════════════════════════════════════
+function vibe(pattern=[10]) {
+  try { if(navigator.vibrate) navigator.vibrate(pattern); } catch(e){}
+}
+
+// ══════════════════════════════════════════
+// QUESTIONS
+// ══════════════════════════════════════════
+const Qs = [
+  { role:'both', em:'👨‍👩‍👦', title:'تحدي معاً!', hint:'فكّروا سوياً — ما معنى عنوان اللعبة؟',
+    icon:'🌍', q:'ما معنى "نتشارك الكوكب"؟',
+    opts:['الأرض ملكنا وحدنا','نتشارك الأرض مع جميع الكائنات الحية وعلينا حمايتها','كل دولة تأخذ قطعة من الكوكب','الكوكب يُباع ويُشترى'], ans:1,
+    tip:'✅ بالضبط! الأرض ليست لنا وحدنا — نتقاسمها مع الحيوانات والنباتات والأجيال القادمة. مسؤوليتنا نحميها!' },
+
+  { role:'child', em:'🧒', title:'سؤال الطفل', hint:'اقرأ السؤال واختر الإجابة!',
+    icon:'♻️', q:'ماذا نضع في صندوق إعادة التدوير الأخضر؟',
+    opts:['بقايا الطعام','الزجاجات والأوراق والبلاستيك','التراب والرمال','الألعاب المكسورة'], ans:1,
+    tip:'✅ صح! الزجاج والورق والبلاستيك يتحولون إلى منتجات جديدة بدل أن يُرموا.' },
+
+  { role:'parent', em:'👨‍👩', title:'سؤال الأهل', hint:'اشرحوا للطفل ثم اختاروا سوياً',
+    icon:'💡', q:'ماذا تعني كلمة "الاستدامة"؟',
+    opts:['بناء مصانع كثيرة','الحفاظ على الأرض للأجيال القادمة','شراء أشياء كثيرة','قطع الأشجار'], ans:1,
+    tip:'✅ رائع! الاستدامة = نعيش بطريقة تحافظ على الكوكب لأطفال المستقبل.' },
+
+  { role:'child', em:'🧒', title:'سؤال الطفل', hint:'الطفل يختار والأهل يشجعون!',
+    icon:'☀️', q:'من أين تأتي الطاقة الشمسية؟',
+    opts:['من باطن الأرض','من الشمس','من الماء','من الهواء'], ans:1,
+    tip:'✅ ممتاز! الشمس مصدر طاقة نظيف لا ينفد أبداً. أبوظبي لديها محطات شمسية ضخمة!' },
+
+  { role:'both', em:'👨‍👩‍👦', title:'تحدي معاً!', hint:'تشاوروا كعائلة واختاروا سوياً',
+    icon:'🐢', q:'أيّ من هذه الأشياء يؤذي السلاحف والأسماك في البحر؟',
+    opts:['الطحالب البحرية','أكياس البلاستيك','الأمواج','الرمال'], ans:1,
+    tip:'✅ صح! السلاحف تظن البلاستيك أنه طعام وتأكله. يجب أن نوقف هذا!' },
+
+  { role:'parent', em:'👨‍👩', title:'سؤال الأهل', hint:'علّموا الطفل عادة جديدة اليوم!',
+    icon:'💧', q:'ماذا نفعل بالصنبور وقت تنظيف الأسنان لنوفر الماء؟',
+    opts:['نتركه مفتوحاً','نغلقه ونفتحه عند الحاجة','نفتحه بالكامل','لا يهم'], ans:1,
+    tip:'✅ إغلاق الصنبور دقيقتين يوفر 12 لتراً من الماء — كمية كبيرة جداً!' },
+
+  { role:'both', em:'👨‍👩‍👦', title:'تحدي معاً!', hint:'قرار العائلة يصنع فرقاً!',
+    icon:'👕', q:'ماذا نفعل بالملابس والألعاب القديمة بدل رميها؟',
+    opts:['نحرقها','نرميها في الشارع','نتبرع بها لمن يحتاجها','لا شيء'], ans:2,
+    tip:'✅ التبرع يسعد شخصاً آخر ويقلل النفايات في نفس الوقت!' },
+
+  { role:'child', em:'🧒', title:'سؤال الطفل', hint:'هذه سهلة! أنت تعرفها!',
+    icon:'🔦', q:'عند خروجك من الغرفة، ماذا تفعل بالمصباح؟',
+    opts:['أتركه يعمل كل اليوم','أطفئه لتوفير الكهرباء','أغيّره بمصباح جديد','لا شيء'], ans:1,
+    tip:'✅ بطل! إطفاء الأضواء يوفر الكهرباء ويحمي كوكبنا الجميل.' },
+
+  { role:'both', em:'👨‍👩‍👦', title:'تحدي معاً!', hint:'السؤال الأخير — فكّروا معاً!',
+    icon:'🚶', q:'إذا كانت مدرستك قريبة، ما أفضل طريقة للذهاب إليها؟',
+    opts:['سيارة وحدي','بالدراجة أو المشي','بطائرة','بسيارة كبيرة دائماً'], ans:1,
+    tip:'✅ المشي والدراجة لا يُلوّثان الهواء ويجعلانك أقوى وأصح!' }
+];
+
+// ══════════════════════════════════════════
+// GAME STATE
+// ══════════════════════════════════════════
+let cur=0, score=0, timer=null, sec=30;
+const roleClass = { child:'rb-child', parent:'rb-parent', both:'rb-both' };
+const rbInfoClass = { child:'rb-child', parent:'rb-parent', both:'rb-both' };
+const CIRCUM = 2 * Math.PI * 22; // ~138.2
+
+// ══════════════════════════════════════════
+// SCREEN TRANSITIONS
+// ══════════════════════════════════════════
+function goTo(toId, fromId, dir='right') {
+  const from = document.getElementById(fromId);
+  const to = document.getElementById(toId);
+  from.classList.remove('visible');
+  from.classList.add(dir==='right'?'hidden-left':'hidden-right');
+  to.classList.remove('hidden-right','hidden-left');
+  to.classList.add('visible');
+}
+
+// ══════════════════════════════════════════
+// GAME LOGIC
+// ══════════════════════════════════════════
+function startGame() {
+  initAudio(); playStart(); vibe([15,10,15]);
+  cur=0; score=0;
+  goTo('sq','sw','right');
+  setTimeout(loadQ, 100);
+}
+
+function restartGame() {
+  cur=0; score=0;
+  goTo('sq','sr','left');
+  setTimeout(loadQ, 100);
+}
+
+function loadQ() {
+  if (cur >= Qs.length) { showResult(); return; }
+  const q = Qs[cur];
+
+  // Progress
+  document.getElementById('progFill').style.width = (cur/Qs.length*100)+'%';
+  document.getElementById('scoreEl').textContent = score+' نقطة';
+
+  // Role badge
+  const rb = document.getElementById('roleBadge');
+  rb.className = 'role-badge '+roleClass[q.role];
+  document.getElementById('rbEm').textContent = q.em;
+  const rbInfo = rb.querySelector('.rb-info');
+  rbInfo.className = 'rb-info '+rbInfoClass[q.role];
+  document.getElementById('rbTitle').textContent = q.title;
+  document.getElementById('rbHint').textContent = q.hint;
+
+  // Question
+  document.getElementById('qNum').textContent = 'سؤال '+(cur+1)+' من '+Qs.length;
+  document.getElementById('qIcon').textContent = q.icon;
+  document.getElementById('qText').textContent = q.q;
+
+  // Clear feedback
+  const fb = document.getElementById('fbBar');
+  fb.textContent=''; fb.className='fb-bar empty';
+
+  // Options
+  const letters = ['أ','ب','ج','د'];
+  const wrap = document.getElementById('optsWrap');
+  wrap.innerHTML='';
+  q.opts.forEach((opt,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'obtn';
+    btn.style.animationDelay = (i*0.07)+'s';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => pickAnswer(i, btn);
+    wrap.appendChild(btn);
+  });
+
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timer);
+  sec = 30;
+  const arc = document.getElementById('timerArc');
+  const num = document.getElementById('timerNum');
+  const wrap = document.getElementById('timerWrap');
+  arc.style.strokeDashoffset = 0;
+  arc.style.stroke = '#fff';
+  num.textContent = 30;
+  wrap.className = 'timer-wrap';
+
+  timer = setInterval(() => {
+    sec--;
+    num.textContent = sec;
+    arc.style.strokeDashoffset = CIRCUM * (1 - sec/30);
+    if (sec <= 10) {
+      wrap.className = 'timer-wrap urgent';
+      sec > 5 ? playTick() : playUrgentTick();
+      vibe([5]);
+    }
+    if (sec <= 0) { clearInterval(timer); handleTimeout(); }
+  }, 1000);
+}
+
+function stopTimer() { clearInterval(timer); }
+
+function pickAnswer(idx, btn) {
+  stopTimer(); initAudio();
+  const q = Qs[cur];
+  document.querySelectorAll('.obtn').forEach(b => b.disabled=true);
+
+  const fb = document.getElementById('fbBar');
+  if (idx === q.ans) {
+    btn.classList.add('ok');
+    score++; document.getElementById('scoreEl').textContent = score+' نقطة';
+    fb.textContent = q.tip; fb.className='fb-bar ok-fb';
+    playCorrect(); vibe([10,5,20]);
+    launchConfetti(35);
+  } else {
+    btn.classList.add('no');
+    document.querySelectorAll('.obtn')[q.ans].classList.add('ok');
+    fb.textContent = '❌ '+q.tip; fb.className='fb-bar no-fb';
+    playWrong(); vibe([40,10,40]);
+  }
+  setTimeout(() => { cur++; loadQ(); }, 2600);
+}
+
+function handleTimeout() {
+  const q = Qs[cur];
+  playTimeout(); vibe([60]);
+  document.querySelectorAll('.obtn').forEach((b,i) => {
+    b.disabled=true;
+    if(i===q.ans) b.classList.add('ok');
+  });
+  const fb = document.getElementById('fbBar');
+  fb.textContent='⏰ انتهى الوقت! الإجابة: '+q.opts[q.ans];
+  fb.className='fb-bar no-fb';
+  setTimeout(() => { cur++; loadQ(); }, 2500);
+}
+
+function showResult() {
+  stopTimer();
+  goTo('sr','sq','right');
+  const p = score/Qs.length;
+  let icon,title,stars,msg;
+  if(p>=.875){ icon='🏆'; title='عائلة حُرّاس الكوكب!'; stars='⭐⭐⭐';
+    msg='أنتم رائعون! 🎉 أجبتم على معظم الأسئلة بشكل صحيح. أنتم مثال حقيقي لعائلة تحب الأرض. شاركوا ما تعلمتموه مع أصدقائكم!'; }
+  else if(p>=.625){ icon='🌿'; title='نجوم البيئة!'; stars='⭐⭐';
+    msg='عمل رائع! 🌱 تعرفتم على الكثير عن حماية كوكبنا. طبّقوا هذه العادات في بيتكم يومياً!'; }
+  else if(p>=.375){ icon='🌱'; title='بذرة خضراء تنمو!'; stars='⭐';
+    msg='بداية جيدة! 💚 كل سؤال تعلمتموه يقربكم أكثر من حماية الكوكب. العبوا مجدداً!'; }
+  else{ icon='💡'; title='نتعلم ونكبر معاً!'; stars='🌍';
+    msg='لا بأس! 🌍 المعرفة تأتي بالتكرار والممارسة. العبوا مجدداً وستتفاجؤون بأنفسكم!'; }
+  document.getElementById('rIcon').textContent=icon;
+  document.getElementById('rTitle').textContent=title;
+  document.getElementById('rScore').textContent=score;
+  document.getElementById('rStars').textContent=stars;
+  document.getElementById('rMsg').textContent=msg;
+  setTimeout(() => { playWin(); vibe([10,20,10,20,30]); launchConfetti(60); }, 400);
+}
+</script>
+</body>
+</html>
